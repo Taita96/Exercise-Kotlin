@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">KotlinProyects</string>
+    <string name="title_activity_lista_compra">ListaCompra</string>
+    <string name="title_activity_list_screen">ListScreen</string>
+    <string name="title_activity_add_item">AddItemActivity</string>
+    <string name="title_activity_select_resource">SelectResourceActivity</string>
+    <string name="title_activity_calculator_app">CalculatorApp</string>
+    <string name="title_activity_currency_converter_screen">CurrencyConverterScreen</string>
+    <string name="title_activity_optiones_screen">OptionesScreen</string>
+</resources>
