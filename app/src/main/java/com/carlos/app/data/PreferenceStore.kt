@@ -23,9 +23,6 @@ class PreferenceStore(private val context: Context) {
         context.dataStore.edit { preferences ->
             preferences[KEY_ORDER] = order
             Log.d("store", "escribo un" + order.toString())
-
         }
-
-
     }
 }

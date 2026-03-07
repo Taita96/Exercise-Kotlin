@@ -1,11 +1,13 @@
 package com.carlos.app
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -28,9 +30,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import com.carlos.app.presentation.components.openGoogleMaps
 import com.carlos.app.presentation.screens.appCaculator.CalculatorScreen
 import com.carlos.app.presentation.screens.appCurrencyConverter.CurrencyConverterScreen
 import com.carlos.app.presentation.screens.appList.ListScreen
+import com.carlos.app.presentation.screens.appList.components.MainTopBar
 import com.carlos.app.presentation.screens.opciones.OptionScreen
 import com.carlos.app.ui.theme.KotlinProyectsTheme
 
@@ -41,13 +46,54 @@ class MainActivity : ComponentActivity() {
 
         }
 
+    private val requestLocationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                Toast.makeText(this, "Permiso concedido", Toast.LENGTH_SHORT).show()
+            } else {
+                Toast.makeText(this, "Permiso denegado", Toast.LENGTH_SHORT).show()
+            }
+        }
+
+    fun checkLocationPermission(context: Context): Boolean {
+        return ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    fun requestPermissionIfNeeded() {
+        if (!checkLocationPermission(this)) {
+            requestLocationPermission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+//        enableEdgeToEdge()
         setContent {
             val context = LocalContext.current
             KotlinProyectsTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    topBar = {
+                        MainTopBar(
+                            onOptionsClick = {
+                                startActivity(Intent(this, OptionScreen::class.java))
+                            },
+                            onLocationClick = {
+                                if (checkLocationPermission(this)) {
+                                    openGoogleMaps(this)
+                                } else {
+                                    requestPermissionIfNeeded()
+                                }
+
+                            }
+                        )
+
+                    }
+                ) { innerPadding ->
                     MainMenu(innerPadding,startForResult,context)
                 }
             }
@@ -121,16 +167,6 @@ fun MainMenu(
                     }
                 ) {
                     Text("Conversor divisas")
-                }
-
-                Button(
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        val intent = Intent(context, OptionScreen::class.java)
-                        startForResult?.launch(intent)
-                    }
-                ) {
-                    Text("Opciones")
                 }
             }
         }

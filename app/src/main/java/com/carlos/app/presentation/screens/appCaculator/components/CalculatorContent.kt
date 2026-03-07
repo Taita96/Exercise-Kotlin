@@ -34,7 +34,7 @@ fun CalculatorContent(
     var result by remember { mutableStateOf("") }
     var ans by remember { mutableStateOf("") }
     var justCalculated by remember { mutableStateOf(false) }
-    val operators = "+−×÷"
+    val operators = "+-*/"
 
     Column(
         modifier = Modifier
@@ -57,9 +57,9 @@ fun CalculatorContent(
         }
 
         val buttons = listOf(
-            listOf("7", "8", "9", "÷"),
-            listOf("4", "5", "6", "×"),
-            listOf("1", "2", "3", "−"),
+            listOf("7", "8", "9", "/"),
+            listOf("4", "5", "6", "*"),
+            listOf("1", "2", "3", "-"),
             listOf("0", "C", "+"),
             listOf(".", "=", "<-")
         )

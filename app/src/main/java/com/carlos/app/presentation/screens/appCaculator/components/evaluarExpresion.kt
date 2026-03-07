@@ -18,7 +18,7 @@ fun evaluarExpresion(expresion: String): Double {
         }
 
         // Manejo de operador
-        if ("+-×÷".contains(c)) {
+        if ("+-*/".contains(c)) {
             operadorActual = c
         }
 

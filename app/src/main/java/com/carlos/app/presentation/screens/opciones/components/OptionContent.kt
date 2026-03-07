@@ -45,13 +45,13 @@ fun OptionContent(
                 title = { Text("Opciones") }
             )
         }
-    ) {padddinValues ->
+    ) {paddingValues ->
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(24.dp)
-                .padding(padddinValues),
+                .padding(paddingValues),
             verticalArrangement = Arrangement.Top,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
